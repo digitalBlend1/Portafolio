@@ -184,6 +184,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   .bub::after{display:none}
 }
 
+
+/* tarjetas NFC / QR */
+.nfc-top{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,5vw,70px);align-items:center;margin-top:50px}
+.nfc-video{text-align:center}
+.vphone{width:min(290px,72vw);margin:0 auto;padding:10px;border-radius:40px;background:#0a1228;border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 80px -30px rgba(0,0,0,.85),0 0 80px -20px rgba(34,211,238,.35)}
+.vphone video{width:100%;height:auto;aspect-ratio:478/642;object-fit:cover;border-radius:30px;display:block;background:#000}
+.vcap{margin-top:16px;color:var(--muted);font-size:.88rem;max-width:30ch;margin-inline:auto}
+.uses{list-style:none;display:grid;gap:14px}
+.uses li{display:flex;gap:18px;align-items:flex-start;padding:18px 22px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03);transition:transform .3s,border-color .3s}
+.uses li:hover{transform:translateX(6px);border-color:rgba(34,211,238,.45)}
+.uses i{font-style:normal;font-size:1.5rem;width:46px;height:46px;border-radius:14px;background:rgba(34,211,238,.1);display:grid;place-items:center;flex:none}
+.uses b{display:block;font-family:"Space Grotesk";font-size:1.1rem;margin-bottom:2px}
+.uses span{color:var(--muted);font-size:.93rem}
+.gallery{columns:3 240px;column-gap:20px;margin-top:60px}
+.ph{break-inside:avoid;margin:0 0 20px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:rgba(255,255,255,.03);transition:transform .35s,border-color .35s,box-shadow .35s}
+.ph:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.5);box-shadow:0 26px 50px -28px rgba(34,211,238,.4)}
+.phb{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}
+.phb img{width:100%;height:auto;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.ph:hover .phb img{transform:scale(1.05)}
+.tag-ex{position:absolute;top:12px;left:12px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:4px 11px;border-radius:999px;background:rgba(5,11,26,.85);border:1px solid rgba(251,191,36,.4);color:#fbbf24}
+.ph figcaption{padding:16px 18px 20px}
+.ph figcaption b{display:block;font-family:"Space Grotesk";font-size:1.05rem;margin-bottom:4px}
+.ph figcaption span{color:var(--muted);font-size:.88rem;line-height:1.5}
+.cta-row{text-align:center;margin-top:30px}
+#lb{border:0;background:transparent;max-width:min(92vw,900px);max-height:92vh;padding:0;color:var(--text);margin:auto;overflow:visible}
+#lb::backdrop{background:rgba(2,6,18,.88);backdrop-filter:blur(6px)}
+#lb img{max-width:100%;max-height:78vh;display:block;margin:0 auto;border-radius:16px}
+#lb p{text-align:center;margin-top:14px;font-size:.95rem;color:#c6d4f2;padding:0 10px}
+#lbClose{position:absolute;top:-14px;right:-6px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:1rem;cursor:pointer;z-index:2}
+@media(max-width:900px){.nfc-top{grid-template-columns:1fr}.gallery{columns:2 160px;column-gap:14px}.ph{margin-bottom:14px}}
+@media(max-width:520px){.gallery{columns:1}}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
 .rv.in{opacity:1;transform:none}
@@ -237,6 +269,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         <li><a class="link" href="#servicios">Servicios</a></li>
         <li><a class="link" href="#proceso">Proceso</a></li>
         <li><a class="link" href="#proyectos">Proyectos</a></li>
+        <li><a class="link" href="#nfc">Tarjetas NFC</a></li>
         <li><a class="link" href="#contacto">Contacto</a></li>
       </ul>
     </nav>
@@ -395,6 +428,94 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     </div>
   </section>
 
+  <section id="nfc">
+    <div class="wrap">
+      <div class="eyebrow rv">Tarjetas y soportes · NFC y QR</div>
+      <h2 class="rv">Un toque y tu cliente ya está <span class="grad">conectado.</span></h2>
+      <p class="lead rv">Además de páginas web, hacemos tarjetas y soportes con chip NFC y código QR. El cliente acerca el celular o escanea, y llega justo a donde tú quieras.</p>
+
+      <div class="nfc-top">
+        <div class="nfc-video rv">
+          <div class="vphone"><video id="nfcVideo" src="img/nfc/demo-nfc.mp4" poster="img/nfc/demo-poster.webp" muted loop playsinline controls preload="metadata" aria-label="Demostración de una tarjeta NFC"></video></div>
+          <p class="vcap">Así funciona: acercas el celular a la tarjeta y se abre el perfil.</p>
+        </div>
+        <ul class="uses">
+          <li class="rv"><i>🍽️</i><div><b>Menú digital</b><span>Tu carta en el celular del cliente, desde un QR o con un toque.</span></div></li>
+          <li class="rv"><i>⭐</i><div><b>Reseñeros de Google</b><span>Para que tus clientes te califiquen en segundos. Con tu marca y para cada temporada.</span></div></li>
+          <li class="rv"><i>📶</i><div><b>WiFi con un toque</b><span>Para que tus clientes se conecten a tu WiFi sin pedirte la clave.</span></div></li>
+          <li class="rv"><i>🛍️</i><div><b>Catálogo para tiendas</b><span>Un QR o NFC en la puerta o el mostrador que lleva a tu catálogo digital.</span></div></li>
+          <li class="rv"><i>🔗</i><div><b>Tarjetas para redes</b><span>Una sola tarjeta con tu TikTok, Instagram, Facebook y WhatsApp.</span></div></li>
+        </ul>
+      </div>
+
+      <div class="gallery">
+        <figure class="ph rv">
+          <button type="button" class="phb" data-src="img/nfc/menu-mesa.webp" data-cap="Menú digital en la mesa — Soporte con QR para ver la carta desde el celular." aria-label="Ampliar: Menú digital en la mesa">
+            <img src="img/nfc/menu-mesa.webp" alt="Menú digital en la mesa" width="800" height="1067" loading="lazy">
+            
+          </button>
+          <figcaption><b>Menú digital en la mesa</b><span>Soporte con QR para ver la carta desde el celular.</span></figcaption>
+        </figure>
+        <figure class="ph rv">
+          <button type="button" class="phb" data-src="img/nfc/resenas.webp" data-cap="Reseñeros para Google — Acercas el celular o escaneas el QR y dejas tu reseña. Diseños para cada temporada." aria-label="Ampliar: Reseñeros para Google">
+            <img src="img/nfc/resenas.webp" alt="Reseñeros para Google" width="1000" height="750" loading="lazy">
+            
+          </button>
+          <figcaption><b>Reseñeros para Google</b><span>Acercas el celular o escaneas el QR y dejas tu reseña. Diseños para cada temporada.</span></figcaption>
+        </figure>
+        <figure class="ph rv">
+          <button type="button" class="phb" data-src="img/nfc/tropival-tarjetas.webp" data-cap="Tarjetas para redes sociales — Tropival: TikTok, Instagram, Facebook y WhatsApp en una sola tarjeta." aria-label="Ampliar: Tarjetas para redes sociales">
+            <img src="img/nfc/tropival-tarjetas.webp" alt="Tarjetas para redes sociales" width="640" height="1138" loading="lazy">
+            
+          </button>
+          <figcaption><b>Tarjetas para redes sociales</b><span>Tropival: TikTok, Instagram, Facebook y WhatsApp en una sola tarjeta.</span></figcaption>
+        </figure>
+        <figure class="ph rv">
+          <button type="button" class="phb" data-src="img/nfc/soporte-digital.webp" data-cap="Soporte Tap NFC / Scan QR — Dos formas de entrar: un toque con el celular o escanear el código." aria-label="Ampliar: Soporte Tap NFC / Scan QR">
+            <img src="img/nfc/soporte-digital.webp" alt="Soporte Tap NFC / Scan QR" width="800" height="1067" loading="lazy">
+            
+          </button>
+          <figcaption><b>Soporte Tap NFC / Scan QR</b><span>Dos formas de entrar: un toque con el celular o escanear el código.</span></figcaption>
+        </figure>
+        <figure class="ph rv">
+          <button type="button" class="phb" data-src="img/nfc/cosita-lote.webp" data-cap="Tarjetas de menú digital — Mi Cosita Rica: tarjetas con chip NFC y su logo." aria-label="Ampliar: Tarjetas de menú digital">
+            <img src="img/nfc/cosita-lote.webp" alt="Tarjetas de menú digital" width="640" height="1138" loading="lazy">
+            
+          </button>
+          <figcaption><b>Tarjetas de menú digital</b><span>Mi Cosita Rica: tarjetas con chip NFC y su logo.</span></figcaption>
+        </figure>
+        <figure class="ph rv">
+          <button type="button" class="phb" data-src="img/nfc/tarjeta-marca.webp" data-cap="Tarjeta con marca y contacto — Mi Cosita Rica: WhatsApp, redes y ubicación en un solo soporte." aria-label="Ampliar: Tarjeta con marca y contacto">
+            <img src="img/nfc/tarjeta-marca.webp" alt="Tarjeta con marca y contacto" width="800" height="1067" loading="lazy">
+            
+          </button>
+          <figcaption><b>Tarjeta con marca y contacto</b><span>Mi Cosita Rica: WhatsApp, redes y ubicación en un solo soporte.</span></figcaption>
+        </figure>
+        <figure class="ph rv">
+          <button type="button" class="phb" data-src="img/nfc/tropival-lote.webp" data-cap="Tarjetas listas para entregar — Tropival Vinos Frutales, en distintos acabados." aria-label="Ampliar: Tarjetas listas para entregar">
+            <img src="img/nfc/tropival-lote.webp" alt="Tarjetas listas para entregar" width="640" height="1138" loading="lazy">
+            
+          </button>
+          <figcaption><b>Tarjetas listas para entregar</b><span>Tropival Vinos Frutales, en distintos acabados.</span></figcaption>
+        </figure>
+        <figure class="ph rv">
+          <button type="button" class="phb" data-src="img/nfc/catalogo-ejemplo.webp" data-cap="Catálogo digital para tiendas — Ejemplo de diseño: un colgador con QR y NFC que lleva al catálogo." aria-label="Ampliar: Catálogo digital para tiendas">
+            <img src="img/nfc/catalogo-ejemplo.webp" alt="Catálogo digital para tiendas" width="640" height="693" loading="lazy">
+            <span class="tag-ex">Ejemplo</span>
+          </button>
+          <figcaption><b>Catálogo digital para tiendas</b><span>Ejemplo de diseño: un colgador con QR y NFC que lleva al catálogo.</span></figcaption>
+        </figure>
+      </div>
+      <div class="cta-row rv"><a class="btn btn-main" href="#contacto">Quiero mis tarjetas →</a></div>
+    </div>
+  </section>
+
+  <dialog id="lb" aria-label="Foto ampliada">
+    <button type="button" id="lbClose" aria-label="Cerrar">✕</button>
+    <img id="lbImg" alt="">
+    <p id="lbCap"></p>
+  </dialog>
+
   <section id="contacto">
     <div class="wrap">
       <div class="eyebrow rv">Contacto</div>
@@ -431,6 +552,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
               <option>Página web</option>
               <option>Sistema o automatización</option>
               <option>Diseño / impresos</option>
+              <option>Tarjetas o soportes NFC / QR</option>
               <option>Otro</option>
             </select>
           </label>
@@ -479,6 +601,21 @@ menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.class
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
 document.querySelectorAll('.rv,.step').forEach(el => io.observe(el));
 
+
+
+// ===== tarjetas NFC: video + ampliar fotos =====
+(function () {
+  const v = document.getElementById('nfcVideo');
+  if (v && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), {threshold: .5}).observe(v);
+  }
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+  document.querySelectorAll('.phb').forEach(b => b.addEventListener('click', () => {
+    lbImg.src = b.dataset.src; lbImg.alt = b.querySelector('img').alt; lbCap.textContent = b.dataset.cap; lb.showModal();
+  }));
+  document.getElementById('lbClose').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+})();
 
 // WhatsApp
 const wa = document.getElementById('chWa');
