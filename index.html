@@ -186,18 +186,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 
 /* tarjetas NFC / QR */
-.nfc-top{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,5vw,70px);align-items:center;margin-top:50px}
-.nfc-video{text-align:center}
-.vphone{width:min(290px,72vw);margin:0 auto;padding:10px;border-radius:40px;background:#0a1228;border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 80px -30px rgba(0,0,0,.85),0 0 80px -20px rgba(34,211,238,.35)}
-.vphone video{width:100%;height:auto;aspect-ratio:478/642;object-fit:cover;border-radius:30px;display:block;background:#000}
-.vcap{margin-top:16px;color:var(--muted);font-size:.88rem;max-width:30ch;margin-inline:auto}
-.uses{list-style:none;display:grid;gap:14px}
-.uses li{display:flex;gap:18px;align-items:flex-start;padding:18px 22px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03);transition:transform .3s,border-color .3s}
-.uses li:hover{transform:translateX(6px);border-color:rgba(34,211,238,.45)}
-.uses i{font-style:normal;font-size:1.5rem;width:46px;height:46px;border-radius:14px;background:rgba(34,211,238,.1);display:grid;place-items:center;flex:none}
-.uses b{display:block;font-family:"Space Grotesk";font-size:1.1rem;margin-bottom:2px}
-.uses span{color:var(--muted);font-size:.93rem}
-.gallery{columns:3 240px;column-gap:20px;margin-top:60px}
+.gallery{columns:3 240px;column-gap:20px;margin-top:44px}
+.vwrap video{width:100%;height:auto;aspect-ratio:478/642;object-fit:cover;display:block;background:#000}
 .ph{break-inside:avoid;margin:0 0 20px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:rgba(255,255,255,.03);transition:transform .35s,border-color .35s,box-shadow .35s}
 .ph:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.5);box-shadow:0 26px 50px -28px rgba(34,211,238,.4)}
 .phb{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}
@@ -213,8 +203,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 #lb img{max-width:100%;max-height:78vh;display:block;margin:0 auto;border-radius:16px}
 #lb p{text-align:center;margin-top:14px;font-size:.95rem;color:#c6d4f2;padding:0 10px}
 #lbClose{position:absolute;top:-14px;right:-6px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:1rem;cursor:pointer;z-index:2}
-@media(max-width:900px){.nfc-top{grid-template-columns:1fr}.gallery{columns:2 160px;column-gap:14px}.ph{margin-bottom:14px}}
-@media(max-width:520px){.gallery{columns:1}}
+@media(max-width:900px){.gallery{columns:2 160px;column-gap:14px}.ph{margin-bottom:14px}}
+@media(max-width:520px){.gallery{column-gap:10px}.ph{margin-bottom:10px;border-radius:16px}.ph figcaption{padding:10px 11px 13px}.ph figcaption b{font-size:.9rem}.ph figcaption span{font-size:.76rem}.tag-ex{top:8px;left:8px}}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
@@ -434,21 +424,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <h2 class="rv">Un toque y tu cliente ya está <span class="grad">conectado.</span></h2>
       <p class="lead rv">Además de páginas web, hacemos tarjetas y soportes con chip NFC y código QR. El cliente acerca el celular o escanea, y llega justo a donde tú quieras.</p>
 
-      <div class="nfc-top">
-        <div class="nfc-video rv">
-          <div class="vphone"><video id="nfcVideo" src="img/nfc/demo-nfc.mp4" poster="img/nfc/demo-poster.webp" muted loop playsinline controls preload="metadata" aria-label="Demostración de una tarjeta NFC"></video></div>
-          <p class="vcap">Así funciona: acercas el celular a la tarjeta y se abre el perfil.</p>
-        </div>
-        <ul class="uses">
-          <li class="rv"><i>🍽️</i><div><b>Menú digital</b><span>Tu carta en el celular del cliente, desde un QR o con un toque.</span></div></li>
-          <li class="rv"><i>⭐</i><div><b>Reseñeros de Google</b><span>Para que tus clientes te califiquen en segundos. Con tu marca y para cada temporada.</span></div></li>
-          <li class="rv"><i>📶</i><div><b>WiFi con un toque</b><span>Para que tus clientes se conecten a tu WiFi sin pedirte la clave.</span></div></li>
-          <li class="rv"><i>🛍️</i><div><b>Catálogo para tiendas</b><span>Un QR o NFC en la puerta o el mostrador que lleva a tu catálogo digital.</span></div></li>
-          <li class="rv"><i>🔗</i><div><b>Tarjetas para redes</b><span>Una sola tarjeta con tu TikTok, Instagram, Facebook y WhatsApp.</span></div></li>
-        </ul>
-      </div>
-
       <div class="gallery">
+        <figure class="ph vid rv">
+          <div class="vwrap"><video id="nfcVideo" src="img/nfc/demo-nfc.mp4" poster="img/nfc/demo-poster.webp" muted loop playsinline controls preload="metadata" aria-label="Demostración de una tarjeta NFC"></video></div>
+          <figcaption><b>Así funciona una tarjeta NFC</b><span>Acercas el celular a la tarjeta y se abre el perfil al instante.</span></figcaption>
+        </figure>
         <figure class="ph rv">
           <button type="button" class="phb" data-src="img/nfc/menu-mesa.webp" data-cap="Menú digital en la mesa — Soporte con QR para ver la carta desde el celular." aria-label="Ampliar: Menú digital en la mesa">
             <img src="img/nfc/menu-mesa.webp" alt="Menú digital en la mesa" width="800" height="1067" loading="lazy">
