@@ -71,12 +71,12 @@ nav a.link:hover{color:var(--text)}
 .burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
 
 /* hero */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:120px;padding-bottom:60px}
+.hero{min-height:auto;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(110px,16vw,150px);padding-bottom:clamp(20px,4vw,40px)}
 .hero .tag{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);padding:8px 16px;border-radius:999px;color:var(--muted);font-size:.85rem;margin-bottom:28px;background:rgba(255,255,255,.03);width:fit-content}
 .hero .tag b{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.2)}
-.hero h1{font-size:clamp(2.6rem,8vw,6.4rem);margin-bottom:28px;max-width:15ch}
-.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
-.marquee{margin-top:clamp(50px,9vw,100px);border-block:1px solid var(--line);overflow:hidden;padding:20px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.hero h1{font-size:clamp(2.6rem,7vw,5.6rem);margin-bottom:22px;max-width:15ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.marquee{margin-top:clamp(36px,6vw,60px);border-block:1px solid var(--line);overflow:hidden;padding:20px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .marquee .track{display:flex;gap:48px;width:max-content;animation:slide 32s linear infinite;font-family:"Space Grotesk";font-size:clamp(1.3rem,3vw,2rem);font-weight:600;color:rgba(232,239,255,.85);white-space:nowrap}
 .marquee span{display:flex;align-items:center;gap:48px}
 .marquee span::after{content:"✦";color:var(--cyan);font-size:.8em}
@@ -227,6 +227,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   .rv{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+#proyectos{padding-top:clamp(36px,5vw,60px)}
+.marquee{display:none}
+@media(max-width:700px){.hero{padding-bottom:8px}#proyectos{padding-top:28px}.hero .cta{margin-top:22px}}
 </style>
 </head>
 <body>
@@ -256,10 +259,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <a class="brand" href="#inicio" aria-label="Digital Blend, inicio"><img src="logo.webp" alt="" width="38" height="38">Digital Blend</a>
     <nav aria-label="Principal">
       <ul id="menu">
-        <li><a class="link" href="#servicios">Servicios</a></li>
-        <li><a class="link" href="#proceso">Proceso</a></li>
         <li><a class="link" href="#proyectos">Proyectos</a></li>
         <li><a class="link" href="#nfc">Tarjetas NFC</a></li>
+        <li><a class="link" href="#servicios">Servicios</a></li>
+        <li><a class="link" href="#proceso">Proceso</a></li>
         <li><a class="link" href="#contacto">Contacto</a></li>
       </ul>
     </nav>
@@ -290,7 +293,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <section class="hero">
     <div class="wrap">
       <h1>Si lo puedes imaginar, <span class="grad">lo podemos crear.</span></h1>
-      <p class="lead">Creamos páginas web, menús digitales con QR, sistemas y diseño para negocios que quieren vender más y perder menos tiempo en tareas repetitivas.</p>
+      <p class="lead">Páginas web, menús digitales y tarjetas NFC para tu negocio.</p>
       <div class="cta">
         <a class="btn btn-main" href="#proyectos">Ver proyectos →</a>
         <a class="btn btn-ghost" href="#contacto">Cuéntanos tu idea</a>
@@ -304,45 +307,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     </div>
   </section>
 
-  <section id="servicios">
-    <div class="wrap">
-      <div class="eyebrow rv">Qué hacemos</div>
-      <h2 class="rv">Desarrollo y diseño, <span class="grad">bajo un mismo techo.</span></h2>
-      <p class="lead rv">Desde la idea hasta que tu cliente la tiene en el celular. Sin intermediarios y con avances que puedes ver.</p>
-      <div class="grid2">
-        <article class="card rv">
-          <div class="ico">⌘</div>
-          <h3>Desarrollo</h3>
-          <p>Páginas web, menús digitales, sistemas de gestión y automatizaciones hechas a la medida de tu negocio.</p>
-          <ul class="chips"><li>Páginas web</li><li>Menús con QR</li><li>QR dinámicos</li><li>Sistemas de gestión</li><li>Automatización</li><li>Vercel</li></ul>
-        </article>
-        <article class="card rv">
-          <div class="ico">✦</div>
-          <h3>Diseño</h3>
-          <p>Piezas que se ven bien en pantalla y en papel: menús impresos, tarjetas, identidad visual y contenido para redes.</p>
-          <ul class="chips"><li>Branding</li><li>Menús impresos</li><li>Tarjetas con QR</li><li>Diseño para redes</li><li>Video</li><li>UI / UX</li></ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="proceso">
-    <div class="wrap">
-      <div class="eyebrow rv">La mezcla</div>
-      <h2 class="rv">Tu idea + nuestro código = <span class="grad">algo que funciona.</span></h2>
-      <div class="steps">
-        <div class="step rv"><div class="n">A</div><small>Ingredientes</small><h3>Tu idea y tu negocio</h3><p>Nos cuentas qué vendes, a quién y qué quieres lograr. Con eso armamos el plan y el precio antes de empezar.</p></div>
-        <div class="step rv"><div class="n">B</div><small>Mezcla</small><h3>Diseño + desarrollo</h3><p>Diseñamos y programamos al mismo tiempo. Te mostramos avances en tu celular para que opines en el camino.</p></div>
-        <div class="step rv"><div class="n">C</div><small>Servido</small><h3>Lanzamiento y ajustes</h3><p>Lo publicamos, te enseñamos a usarlo y lo seguimos mejorando cuando lo necesites.</p></div>
-      </div>
-    </div>
-  </section>
-
   <section id="proyectos">
     <div class="wrap">
       <div class="eyebrow rv">Portafolio</div>
       <h2 class="rv">Mira lo que ya <span class="grad">hemos creado.</span></h2>
-      <p class="lead rv">Un vistazo a las páginas que ya hicimos. Pulsa "Visitar página" para entrar a cada una.</p>
+      <p class="lead rv">Pulsa "Visitar página" para entrar a cada una.</p>
       <div class="catalog">
         <article class="pcard rv">
           <div class="shot"><div class="bar"><i></i><i></i><i></i><span>menu-mi-cosita-rica.vercel.app</span></div><img src="img/cosita-rica.webp" alt="Portada de Mi Cosita Rica" width="800" height="599" loading="lazy"></div>
@@ -422,7 +391,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <div class="wrap">
       <div class="eyebrow rv">Tarjetas y soportes · NFC y QR</div>
       <h2 class="rv">Un toque y tu cliente ya está <span class="grad">conectado.</span></h2>
-      <p class="lead rv">Además de páginas web, hacemos tarjetas y soportes con chip NFC y código QR. El cliente acerca el celular o escanea, y llega justo a donde tú quieras.</p>
+      <p class="lead rv">Acercas el celular o escaneas el QR y llegas al menú, al catálogo o a las redes.</p>
 
       <div class="gallery">
         <figure class="ph vid rv">
@@ -495,6 +464,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <img id="lbImg" alt="">
     <p id="lbCap"></p>
   </dialog>
+
+  <section id="servicios">
+    <div class="wrap">
+      <div class="eyebrow rv">Qué hacemos</div>
+      <h2 class="rv">Desarrollo y diseño, <span class="grad">bajo un mismo techo.</span></h2>
+      <p class="lead rv">Desde la idea hasta que tu cliente la tiene en el celular. Sin intermediarios y con avances que puedes ver.</p>
+      <div class="grid2">
+        <article class="card rv">
+          <div class="ico">⌘</div>
+          <h3>Desarrollo</h3>
+          <p>Páginas web, menús digitales, sistemas de gestión y automatizaciones hechas a la medida de tu negocio.</p>
+          <ul class="chips"><li>Páginas web</li><li>Menús con QR</li><li>QR dinámicos</li><li>Sistemas de gestión</li><li>Automatización</li><li>Vercel</li></ul>
+        </article>
+        <article class="card rv">
+          <div class="ico">✦</div>
+          <h3>Diseño</h3>
+          <p>Piezas que se ven bien en pantalla y en papel: menús impresos, tarjetas, identidad visual y contenido para redes.</p>
+          <ul class="chips"><li>Branding</li><li>Menús impresos</li><li>Tarjetas con QR</li><li>Diseño para redes</li><li>Video</li><li>UI / UX</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso">
+    <div class="wrap">
+      <div class="eyebrow rv">La mezcla</div>
+      <h2 class="rv">Tu idea + nuestro código = <span class="grad">algo que funciona.</span></h2>
+      <div class="steps">
+        <div class="step rv"><div class="n">A</div><small>Ingredientes</small><h3>Tu idea y tu negocio</h3><p>Nos cuentas qué vendes, a quién y qué quieres lograr. Con eso armamos el plan y el precio antes de empezar.</p></div>
+        <div class="step rv"><div class="n">B</div><small>Mezcla</small><h3>Diseño + desarrollo</h3><p>Diseñamos y programamos al mismo tiempo. Te mostramos avances en tu celular para que opines en el camino.</p></div>
+        <div class="step rv"><div class="n">C</div><small>Servido</small><h3>Lanzamiento y ajustes</h3><p>Lo publicamos, te enseñamos a usarlo y lo seguimos mejorando cuando lo necesites.</p></div>
+      </div>
+    </div>
+  </section>
 
   <section id="contacto">
     <div class="wrap">
